@@ -106,5 +106,6 @@ resources:
               repo_root: ${workspace.file_path}
               catalog: ${var.catalog}
               gold_schema: ${var.gold_schema}
+              model_schema: ${var.model_schema}
               expected_owner: ${workspace.current_user.userName}
               gold_namespace: "{{tasks.build_gold.values.gold_namespace}}"
