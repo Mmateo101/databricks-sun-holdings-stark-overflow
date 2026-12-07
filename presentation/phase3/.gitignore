@@ -1,0 +1,8 @@
+# Generated from Databricks: business data, never committed
+data.json
+redes.json
+dist/
+.vercel/
+# Binary assets (fonts and logos) are not allowed in this repo; copy them from the private deck repo
+assets/fonts/
+assets/logos/
