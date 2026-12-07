@@ -187,7 +187,7 @@ databricks bundle deploy --profile YOUR_PROFILE --var source_root=/Volumes/CATAL
 databricks bundle run weekly_model --profile YOUR_PROFILE --var source_root=/Volumes/CATALOG/SCHEMA/VOLUME
 ```
 
-The job runs every Wednesday at 22:00 (America/Monterrey), so the review list is ready before the Thursday 9:00 report email; it can also be started on demand with the command above. Silver, gold snapshots and model outputs go to dedicated schemas named after the deploying user, so existing team tables are never overwritten. To start a review sample after a completed model run, add `--var review_model_run_id=RUN_ID` and run `review_pilot`. More detail: [deployment guide](docs/deployment.md).
+The job runs every Wednesday at 22:00 (America/Monterrey), so the review list is ready before the Thursday 9:00 report email, and emails the deploying user if a run fails; it can also be started on demand with the command above. Silver, gold snapshots and model outputs go to dedicated schemas named after the deploying user, so existing team tables are never overwritten. To start a review sample after a completed model run, add `--var review_model_run_id=RUN_ID` and run `review_pilot`. More detail: [deployment guide](docs/deployment.md).
 
 ### Gold fraud tables and semantic layer
 
