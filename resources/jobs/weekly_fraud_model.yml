@@ -3,7 +3,11 @@ resources:
     weekly_model:
       name: Stark Overflow weekly policy review model
       max_concurrent_runs: 1
-      description: Isolated Silver/Gold preparation, assumption-based weekly scoring and the employee time series. No schedule or calibrated fraud claim.
+      description: Isolated Silver/Gold preparation, assumption-based weekly scoring and the employee time series. Runs every Wednesday night so the Thursday report has the new week. No calibrated fraud claim.
+      schedule:
+        quartz_cron_expression: "0 0 22 ? * WED"
+        timezone_id: America/Monterrey
+        pause_status: UNPAUSED
       environments:
         - environment_key: numerical
           spec:
@@ -94,4 +98,18 @@ resources:
               model_schema: ${var.model_schema}
               expected_owner: ${workspace.current_user.userName}
               model_run_id: "{{job.run_id}}"
+              gold_namespace: "{{tasks.build_gold.values.gold_namespace}}"
+        - task_key: cleanup_gold_snapshots
+          depends_on:
+            - task_key: build_review_list
+          timeout_seconds: 600
+          max_retries: 0
+          notebook_task:
+            notebook_path: ../../src/transformations/gold/cleanup_gold_snapshots.py
+            base_parameters:
+              repo_root: ${workspace.file_path}
+              catalog: ${var.catalog}
+              gold_schema: ${var.gold_schema}
+              model_schema: ${var.model_schema}
+              expected_owner: ${workspace.current_user.userName}
               gold_namespace: "{{tasks.build_gold.values.gold_namespace}}"

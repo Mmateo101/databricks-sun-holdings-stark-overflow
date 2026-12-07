@@ -28,6 +28,15 @@ Each row has a `reasons` sentence, for example:
 > Checks with a discount and a void 27.5x their usual (4 vs 0.1 expected); fully comped checks 7.5x their usual (8 vs 1.1 expected).
 
 Time series reasons list the indicators at least 1.5 times their expected count with a surprise below 5 %.
+When a week is rising or unusual but no single indicator passes that filter, the reason names the main driver
+(for example "Mainly voided items").
+
+## Multi-week periods
+
+Low-volume employees are evaluated by the time series every 2 or 4 weeks, and those rows are labeled with the
+period's first week. The review list spreads each period's status and reasons over every week it covers, so those
+employees are not shown as `not_evaluated` in the other weeks. Partial edge weeks are left out, and if two periods
+overlap the newer one wins.
 
 ## Output tables (model schema)
 
