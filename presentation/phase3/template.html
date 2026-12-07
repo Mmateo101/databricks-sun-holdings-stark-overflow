@@ -418,9 +418,9 @@ scene({ build(r) {
   e.split = H('div', 'a', r, '<div style="display:flex;width:1920px;height:1080px"><div class="L" style="width:960px;background:linear-gradient(180deg,#fbe5df,#f7d6cd)"></div><div class="R" style="width:960px;background:linear-gradient(180deg,#e6ebf8,#d6def3)"></div></div>');
   e.sL = e.split.querySelector('.L'); e.sR = e.split.querySelector('.R');
   e.eb = H('div', 'a eb', r, 'Inferential analysis · Test 1'); e.eb.style.color = '#b5532c';
-  e.h = H('div', 'a h1', r, 'Is this real?'); e.h.style.color = INKP;
+  e.h = H('div', 'a h1', r, 'Comparison'); e.h.style.color = INKP;
   e.sub = H('div', 'a hand', r, 'same employee'); e.sub.style.cssText += 'font-size:52px;color:#E23B2E';
-  e.q = H('div', 'a', r, '% of checks paid <b>in cash</b> or with <b>no tip</b>'); e.q.style.cssText += `font:700 30px var(--body);color:${INKP};width:760px;text-align:center`;
+  e.q = H('div', 'a', r, '% of checks with <b style="color:#b5532c">cash tips</b><div style="font:700 20px var(--body);color:#7a7086;margin-top:2px">paid in cash or with no card tip</div>'); e.q.style.cssText += `font:700 30px var(--body);color:${INKP};width:760px;text-align:center`;
   e.card2 = H('div', 'a paper', r); e.card2.style.cssText += 'width:1240px;height:290px';
   const s = S('svg', { width: 1920, height: 1080, viewBox: '0 0 1920 1080' }, r); s.style.position = 'absolute'; e.svg = s;
   // test 1: one employee, his discounted vs. non-discounted checks
@@ -438,13 +438,24 @@ scene({ build(r) {
   e.hL = H('div', 'a', r, `<div style="width:960px;text-align:center;font:700 40px var(--head);color:#b03a2a">Outliers <span style="font:800 22px var(--body);color:#8a4a40">· ${P.out.n} employees</span></div>`);
   e.hR = H('div', 'a', r, `<div style="width:960px;text-align:center;font:700 40px var(--head);color:#33468f">Everyone else <span style="font:800 22px var(--body);color:#4a5688">· ${num(P.rest.n)} employees</span></div>`);
   e.ci2 = ciAxis(s, 420, 1005, 620, .3, [[P.rest, '#33468f', 'everyone else'], [P.out, '#b03a2a', 'outliers']]);
+  // descriptive interlude: what do the outliers discount? (shown between test 1 and test 2)
+  const ty = D.types.filter(t => t.times > 0), hi = ty.slice(0, 4), want = ['EMP 50', 'BIRTHDAY', 'MILTARY 10'], lo = want.map(c => ty.find(t => t.code === c)).filter(Boolean), list = [...hi, ...lo];
+  e.rc = H('div', 'a paper', r); e.rc.style.cssText += 'width:1060px;padding:34px 44px;font-family:var(--body);overflow:hidden;clip-path:inset(0 0 100% 0)';
+  e.rc.innerHTML = `<div style="text-align:center;font:700 34px var(--head)">Discount types</div><div style="text-align:center;font:700 22px var(--body);color:#7a7086;margin-bottom:18px">outliers use them … times as often as everyone else</div>` +
+    list.map((t, i) => `${i === hi.length ? '<div style="border-top:3px dashed #c9bda4;margin:14px 0"></div>' : ''}<div style="display:flex;align-items:center;gap:18px;margin:10px 0"><div style="width:190px;font:800 24px 'Nunito';letter-spacing:.02em">${t.code}</div>
+      <div style="flex:1;position:relative;height:34px"><div style="position:absolute;left:40%;top:-6px;bottom:-6px;border-left:3px solid #1d1a24"></div><div class="tb" data-w="${Math.min(t.times, 2.5)}" style="position:absolute;top:4px;height:26px;border-radius:6px;background:${t.times >= 1 ? '#E23B2E' : '#5b6bb5'};${t.times >= 1 ? 'left:40%' : 'right:60%'};width:0"></div></div>
+      <div style="width:90px;text-align:right;font:700 30px 'Fraunces';color:${t.times >= 1 ? '#E23B2E' : '#3d4c96'}">${t.times.toFixed(1)}×</div></div>`).join('') +
+    `<div style="display:flex;justify-content:space-between;font:700 18px var(--body);color:#7a7086;margin-top:6px"><span>less often</span><span>1× = same as everyone else</span><span>more often</span></div>`;
+  e.tags = [H('div', 'a hand', r, 'comps nobody can verify →'), H('div', 'a hand', r, 'need an ID or a membership →')];
+  e.tags[0].style.cssText += 'font-size:42px;color:#E23B2E;width:500px;text-align:right'; e.tags[1].style.cssText += 'font-size:42px;color:#3d4c96;width:500px;text-align:right';
   e.n2 = H('div', 'a', r, `<div style="font:700 26px/1.45 var(--body);color:${INKP};width:330px">Welch t = <b>${TS.welch.t.toFixed(2)}</b> &gt; ${TS.welch.crit.toFixed(2)}<br><span style="color:#E23B2E;font-weight:800">→ reject H₀:</span> the gap is bigger for outliers<div style="font:800 19px var(--body);color:#7a7086;margin-top:8px">α = 0.05 · 95% confidence</div></div>`);
 }, reset() { const e = this.e;
   gsap.set(this.el, { autoAlpha: 1 }); gsap.set([e.bg, e.split, e.eb, e.h, e.sub, e.q, e.n1, e.hL, e.hR, e.card2, e.n2], { autoAlpha: 0 });
-  gsap.set(e.eb, { x: 110, y: 64 }); gsap.set(e.h, { x: 110, y: 100 }); gsap.set(e.sub, { x: 116, y: 200 }); gsap.set(e.q, { x: 730, y: 250 }); gsap.set(e.n1, { x: 0, y: 1000 });
+  gsap.set(e.eb, { x: 110, y: 64 }); gsap.set(e.h, { x: 110, y: 100 }); gsap.set(e.sub, { x: 116, y: 200 }); gsap.set(e.q, { x: 730, y: 232 }); gsap.set(e.n1, { x: 0, y: 1000 });
   gsap.set([e.sL, e.sR], { scaleX: 0 }); gsap.set(e.sL, { transformOrigin: '0 50%' }); gsap.set(e.sR, { transformOrigin: '100% 50%' });
   gsap.set(e.hL, { x: 180, y: 278 }); gsap.set(e.hR, { x: 960, y: 278 }); gsap.set(e.card2, { x: 340, y: 770 }); gsap.set(e.n2, { x: 1230, y: 820 });
-  gsap.set([e.g1, e.g2], { autoAlpha: 0, x: 0 }); e.eb.textContent = 'Inferential analysis · Test 1'; e.sub.textContent = 'same employee';
+  gsap.set([e.g1, e.g2], { autoAlpha: 0, x: 0 }); e.eb.textContent = 'Inferential analysis · Test 1'; e.sub.textContent = 'same employee'; e.h.textContent = 'Comparison';
+  gsap.set(e.rc, { autoAlpha: 1, x: 560, y: 250, clipPath: 'inset(0 0 100% 0)' }); e.rc.querySelectorAll('.tb').forEach(b => gsap.set(b, { width: 0 })); gsap.set(e.tags, { autoAlpha: 0 }); gsap.set(e.tags[0], { x: 40, y: 440 }); gsap.set(e.tags[1], { x: 40, y: 735 });
   [e.j1, e.j2, e.j3, e.j4, e.j5, e.j6].forEach(j => { j.coins.innerHTML = ''; j.val.textContent = '0%'; gsap.set([j.glass, j.shine, j.coins], { opacity: 1 }); gsap.set(j.bar, { opacity: 0 }); gsap.set(j.g.querySelector('rect'), { opacity: 1 }); });
   [e.p1, e.p2, ...e.crowd].forEach(p => { p.rot(1, 10); gsap.set(p.g, { opacity: 1 }); });
   [e.ci1, e.ci2].forEach(c => { gsap.set(c.g, { autoAlpha: 0 }); gsap.set(c.rows, { opacity: 0 }); });
@@ -463,21 +474,13 @@ scene({ build(r) {
     toBars(tl, [e.j1, e.j2], [P.all.con, P.all.sin], .2);
     tl.to(e.g1, { x: -560, duration: .9, ease: E }, .9).to(e.ci1.g, { autoAlpha: 1, duration: .5 }, 1.5).fromTo(e.ci1.rows, { opacity: 0, scale: .6, svgOrigin: '0 0' }, { opacity: 1, scale: 1, duration: .7, ease: 'back.out(2)' }, 1.8)
       .to(e.n1, { autoAlpha: 1, duration: .5 }, 2.2); },
-  function split(tl) { const e = this.e;
-    // test 2: the screen splits in two colors; outliers on the left, everyone else on the right
-    tl.to([e.g1, e.ci1.g, e.n1], { autoAlpha: 0, duration: .5 }, 0)
-      .to(e.sL, { scaleX: 1, duration: .8, ease: E }, .3).to(e.sR, { scaleX: 1, duration: .8, ease: E }, .3).set(e.split, { autoAlpha: 1 }, .3)
-      .to(e.eb, { autoAlpha: 0, duration: .2 }, .2).call(() => { e.eb.textContent = 'Inferential analysis · Test 2'; }, null, .45).to(e.eb, { autoAlpha: 1, duration: .3 }, .5)
-      .to(e.sub, { autoAlpha: 0, duration: .2 }, .2).call(() => { e.sub.textContent = 'one employee vs. the rest'; }, null, .45).to(e.sub, { autoAlpha: 1, duration: .3 }, .5)
-      .to([e.hL, e.hR], { autoAlpha: 1, duration: .5, stagger: .1 }, .9).to(e.g2, { autoAlpha: 1, duration: .5 }, 1);
-    throwCoins(tl, e.p2, [e.j3, e.j4], [P.out.con, P.out.sin], 1.6, .034);
-    throwCoins(tl, e.crowd[2], [e.j5, e.j6], [P.rest.con, P.rest.sin], 1.6, .034); },
-  function ci2(tl) { const e = this.e;
-    tl.to([e.p2.g, ...e.crowd.map(p => p.g)], { opacity: 0, duration: .5 }, 0);
-    toBars(tl, [e.j3, e.j4, e.j5, e.j6], [P.out.con, P.out.sin, P.rest.con, P.rest.sin], .1);
-    tl.fromTo(e.card2, { autoAlpha: 0, y: 810 }, { autoAlpha: 1, y: 770, duration: .6, ease: 'power3.out' }, .9).to(e.ci2.g, { autoAlpha: 1, duration: .4 }, 1.2)
-      .to(e.ci2.rows[0], { opacity: 1, duration: .5 }, 1.4).fromTo(e.ci2.rows[1], { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .8, ease: 'back.out(1.6)' }, 1.9)
-      .to(e.n2, { autoAlpha: 1, duration: .5 }, 2.6); },
+  function types(tl) { const e = this.e;
+    // descriptive interlude before test 2: what do the outliers discount?
+    tl.to([e.g1, e.ci1.g, e.n1, e.sub], { autoAlpha: 0, duration: .5 }, 0)
+      .to([e.eb, e.h], { autoAlpha: 0, duration: .3 }, 0).call(() => { e.eb.textContent = 'Descriptive analysis'; e.h.textContent = 'What do they discount?'; }, null, .32).to([e.eb, e.h], { autoAlpha: 1, duration: .4 }, .35)
+      .to(e.rc, { clipPath: 'inset(0 0 0% 0)', duration: 1.6, ease: 'steps(18)' }, .5);
+    e.rc.querySelectorAll('.tb').forEach((b, i) => tl.to(b, { width: (Math.abs(+b.dataset.w - 1) / 1.5 * 60) + '%', duration: .7, ease: 'power2.out' }, 1.7 + i * .12));
+    tl.to(e.tags, { autoAlpha: 1, duration: .5, stagger: .4 }, 2.7); },
 ] });
 
 /* ---------- 3 · DESCRIPTIVE ANALYSIS ---------- */
@@ -512,68 +515,73 @@ scene({ build(r) {
     tl.from(this.el, { x: 400, autoAlpha: 0, duration: .9, ease: 'power3.out' }, 0).to([e.eb, e.h], { autoAlpha: 1, duration: .5, stagger: .1 }, .4)
       .to(e.bars, { scaleY: 1, duration: .6, stagger: .015, ease: 'back.out(1.5)' }, .6).to([e.fl, e.ft], { autoAlpha: 1, duration: .4 }, 1.6)
       .to(e.cnt, { autoAlpha: 1, duration: .5 }, 1.8); const o = { v: 0 }; tl.to(o, { v: TS.n_out, duration: 1, onUpdate: () => e.cnt.querySelector('.cn').textContent = Math.round(o.v) }, 1.9); },
-  function types(tl) { const e = this.e;
-    tl.to([e.hg, e.cnt], { autoAlpha: 0, x: '-=200', duration: .6 }, 0).to(e.h, { autoAlpha: 0, duration: .3 }, 0).add(() => { e.h.textContent = 'What do they discount?'; }, .3).to(e.h, { autoAlpha: 1, duration: .4 }, .35)
-      .to(e.rc, { clipPath: 'inset(0 0 0% 0)', duration: 1.6, ease: 'steps(18)' }, .4);
-    e.rc.querySelectorAll('.tb').forEach((b, i) => tl.to(b, { width: (Math.abs(+b.dataset.w - 1) / 1.5 * 60) + '%', duration: .7, ease: 'power2.out' }, 1.6 + i * .12));
-    tl.to(e.tags, { autoAlpha: 1, duration: .5, stagger: .4 }, 2.6); },
 ] });
 
-/* ---------- 4 · BAYESIAN NETWORK + MARKOV CHAIN ---------- */
+/* ---------- 4 · BAYESIAN NETWORK (interconnected layers → weekly probability) ---------- */
 scene({ build(r) {
   const e = this.e = {};
   H('div', 'a', r).style.cssText = 'width:1920px;height:1080px;background:radial-gradient(1200px 800px at 50% 10%,#2b2160,#0a0b26)';
-  e.eb = H('div', 'a eb', r, 'Models'); e.h = H('div', 'a h1', r, 'Bayesian network');
+  e.eb = H('div', 'a eb', r, 'Models'); e.h = H('div', 'a h1', r, 'Bayesian networks');
   const s = S('svg', { width: 1920, height: 1080, viewBox: '0 0 1920 1080' }, r); s.style.position = 'absolute';
-  // lanterns: 6 signals hanging, wired into one risk lantern
-  const sig = ['Discount', 'Cash', 'No tip', 'Comps', 'Disc + void', 'Voids'];
-  const ng = e.ng = S('g', {}, s), top = 290, Rx = 960, Ry = 330;
-  const lantern = (p, x, y, s, col, lab, big) => { const g = S('g', {}, S('g', { transform: `translate(${x} ${y})` }, p)); S('circle', { r: 80 * s, fill: big ? 'url(#haloR)' : 'url(#halo)' }, g);
-    S('rect', { x: -26 * s, y: -46 * s, width: 52 * s, height: 10 * s, rx: 3, fill: '#5a4636' }, g); S('path', { d: `M${-34 * s} ${-36 * s} Q0 ${-50 * s} ${34 * s} ${-36 * s} L${30 * s} ${36 * s} Q0 ${48 * s} ${-30 * s} ${36 * s} Z`, fill: col, opacity: .95 }, g);
-    S('rect', { x: -22 * s, y: 36 * s, width: 44 * s, height: 8 * s, rx: 3, fill: '#5a4636' }, g); const t = T(g, 0, (big ? 100 : 82) * s, lab, { 'text-anchor': 'middle', 'font-size': big ? 40 : 25, 'font-weight': 800, fill: C.cream }); if (big) t.setAttribute('font-family', 'Fraunces'); return g; };
-  e.wires = sig.map((_, i) => { const x = 330 + i * 252, y = 760; const p = S('path', { d: `M${x} ${y - 50} C ${x} ${y - 230}, ${Rx} ${Ry + 240}, ${Rx} ${Ry + 60}`, stroke: '#c9b48a', 'stroke-width': 3, fill: 'none', opacity: .8 }, ng); drawPrep(p); return p; });
-  e.pulses = sig.map((_, i) => { const x = 330 + i * 252, y = 760; const c = S('circle', { r: 8, fill: C.warm, opacity: 0 }, ng); c.dataset.d = `M${x} ${y - 50} C ${x} ${y - 230}, ${Rx} ${Ry + 240}, ${Rx} ${Ry + 60}`; return c; });
-  e.lans = sig.map((n, i) => lantern(ng, 330 + i * 252, 760, 1, ['#ffcf73', '#ff9a6a', '#ffb98a', '#ffd9a0', '#f7a8a0', '#ffc6a0'][i], n));
-  e.risk = lantern(ng, Rx, Ry, 1.7, C.red, 'Risk score', true);
-  e.bn = H('div', 'a', r, `<div class="hand" style="font-size:46px;color:var(--warm)">one score that weighs every signal</div><div style="font:700 26px var(--body);color:var(--mut);margin-top:6px">10 networks · <b style="color:var(--cream)">${R.core_multi} employees</b> stay in the top ${R.top} of all 7 six-signal networks (chance ≈ ${Math.round(R.chance)})</div>`);
-  // Markov chain: two states and the weekly memory
-  const mg = e.mg = S('g', {}, s);
-  const st = (x, lab, col) => { const g = S('g', { transform: `translate(${x} 560)` }, mg); S('circle', { r: 150, fill: col, opacity: .15 }, g); S('circle', { r: 110, fill: 'none', stroke: col, 'stroke-width': 6 }, g); T(g, 0, 14, lab, { 'text-anchor': 'middle', 'font-family': 'Fraunces', 'font-weight': 700, 'font-size': 46, fill: col }); return g; };
-  st(620, 'Normal', C.teal); st(1300, 'Violation', C.rose);
-  const arc = (d, col, lab, lx, ly) => { const p = S('path', { d, stroke: col, 'stroke-width': 5, fill: 'none', 'marker-end': 'url(#arr)' }, mg); T(mg, lx, ly, lab, { 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: col }); return p; };
-  const dm = S('defs', {}, s), mk = S('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, dm); S('path', { d: 'M0 0L10 5L0 10z', fill: C.cream }, mk);
-  arc('M720 470 Q960 330 1200 470', C.cream, 'starts · 0.025', 960, 380); arc('M1200 650 Q960 790 720 650', C.cream, 'ends · 0.475', 960, 790);
-  arc('M1330 440 C 1400 300, 1520 380, 1420 500', C.rose, 'stays · 0.525', 1520, 360);
-  e.tok = S('circle', { cx: 620, cy: 560, r: 22, fill: C.warm }, mg);
-  e.mc = H('div', 'a', r, `<div class="hand" style="font-size:46px;color:var(--warm)">this week remembers last week</div>`);
-  // Employee A: lantern per week
-  const wg = e.wg = S('g', {}, s), n = SC.length;
-  e.wl = SC.map((w, i) => { const x = 170 + i * 142, p = w.p || 0, g = S('g', {}, S('g', { transform: `translate(${x} 600)` }, wg));
-    S('line', { x1: 0, x2: 0, y1: -300, y2: -50, stroke: '#c9b48a', 'stroke-width': 2 }, g); const h = S('circle', { r: 60, fill: i === n - 1 ? 'url(#haloR)' : 'url(#halo)', opacity: 0 }, g);
-    const b = S('path', { d: 'M-30 -40 Q0 -54 30 -40 L26 34 Q0 46 -26 34Z', fill: i === n - 1 ? C.red : C.warm, opacity: .15 }, g);
-    T(g, 0, 90, mon(w.week), { 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: C.mut }); const v = T(g, 0, 140, p >= .1 ? pct(p) : pct(p, 1), { 'text-anchor': 'middle', 'font-family': 'Fraunces', 'font-weight': 700, 'font-size': i === n - 1 ? 44 : 26, fill: i === n - 1 ? C.rose : C.cream, opacity: 0 });
-    return { g, h, b, v, p }; });
-  e.ea = H('div', 'a', r, `<div style="font:700 50px var(--head)">Employee A</div><div style="font:700 26px var(--body);color:var(--mut)">discounts on <b style="color:var(--rose)">${pct(SC.at(-1).ds)}</b> of checks · her store ${pct(SC.at(-1).sds)}</div>`);
+  // a network drawn as layers: data (bottom) → evidence (middle) → result (top), every layer wired to the next
+  const sig = ['Discount', 'Cash', 'No tip', 'Comps', 'Disc + void', 'Voids'], LY = [850, 610, 360], LC = [C.warm, C.violet, C.rose], XS = sig.map((_, i) => 600 + i * 180), XR = 1050;
+  const EV = [24, 36, 18, 31, 34, 15]; e.EV = EV; e.LY = LY; e.XS = XS; e.XR = XR;
+  const ng = e.ng = S('g', {}, s);
+  e.bands = LY.map((y, k) => S('rect', { x: 470, y: y - 60, width: 1300, height: 120, rx: 60, fill: LC[k], 'fill-opacity': .06, stroke: LC[k], 'stroke-opacity': .3, 'stroke-width': 2 }, ng));
+  e.l1 = []; XS.forEach((xa, i) => XS.forEach((xb, j) => { const l = S('line', { x1: xa, y1: LY[0], x2: xb, y2: LY[1], stroke: C.warm, 'stroke-width': i === j ? 3 : 1.6, 'stroke-opacity': i === j ? .6 : .22 }, ng); drawPrep(l); e.l1.push(l); }));
+  e.l2 = XS.map(x => { const l = S('line', { x1: x, y1: LY[1], x2: XR, y2: LY[2], stroke: C.violet, 'stroke-width': 2.5, 'stroke-opacity': .55 }, ng); drawPrep(l); return l; });
+  e.p1 = XS.flatMap((xa, i) => [i, (i + 2) % 6].map(j => ({ c: S('circle', { cx: xa, cy: LY[0], r: 6, fill: C.warm, opacity: 0 }, ng), x2: XS[j] })));
+  e.p2 = XS.map(x => S('circle', { cx: x, cy: LY[1], r: 7, fill: '#d9c8ff', opacity: 0 }, ng));
+  e.dn = XS.map((x, i) => { const g = S('g', { transform: `translate(${x} ${LY[0]})` }, ng); S('circle', { r: 50, fill: 'url(#halo)' }, g); S('circle', { r: 20, fill: C.warm, stroke: '#fff3d0', 'stroke-width': 3 }, g);
+    T(g, 0, 58, sig[i], { 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: C.cream }); return g; });
+  e.en = XS.map(x => S('circle', { cx: x, cy: LY[1], r: 14, fill: C.violet, stroke: '#e3d8ff', 'stroke-width': 3 }, ng));
+  e.rn = S('g', { transform: `translate(${XR} ${LY[2]})` }, ng); S('circle', { r: 120, fill: 'url(#haloR)' }, e.rn); S('circle', { r: 52, fill: C.red, stroke: '#ffd0c8', 'stroke-width': 4 }, e.rn);
+  T(e.rn, 0, 14, 'P', { 'text-anchor': 'middle', 'font-family': 'Fraunces', 'font-weight': 700, 'font-style': 'italic', 'font-size': 48, fill: '#fff' });
+  e.llab = [['1 · Data', 'this week’s six signals'], ['2 · Evidence', 'each signal vs. its peers:<br>how much more likely if there is fraud'], ['3 · Result', 'probability of fraud, given the data']]
+    .map(([t, d], k) => { const h = H('div', 'a', r, `<div style="font:700 44px var(--head);color:${LC[k]}">${t}</div><div style="font:700 22px/1.35 var(--body);color:var(--mut);margin-top:4px">${d}</div>`); h.style.width = '340px'; return h; });
+  e.form = H('div', 'a', r, `<div style="font:500 34px 'Fraunces';font-style:italic;color:var(--cream);white-space:nowrap">P(<b style="color:var(--rose)">Fraud</b> | <span style="color:var(--warm)">Data</span>) ∝ P(<span style="color:var(--warm)">Data</span> | <b style="color:var(--rose)">Fraud</b>) · P(<b style="color:var(--rose)">Fraud</b>)</div><div style="font:700 21px var(--body);color:var(--mut);margin-top:6px">the evidence adds up · P(Fraud) starts from last week’s answer</div>`);
+  // week after week: Employee A's probability as a line
+  const wg = e.wg = S('g', {}, s), n = SC.length, X0 = 330, X1 = 1700, Y0 = 860, Y1 = 330, wx = i => X0 + i * (X1 - X0) / (n - 1), wy = p => Y0 - p * (Y0 - Y1);
+  [0, .25, .5, .75, 1].forEach(v => { S('line', { x1: X0 - 20, x2: X1 + 20, y1: wy(v), y2: wy(v), stroke: 'rgba(255,248,232,.12)', 'stroke-width': 2 }, wg); T(wg, X0 - 34, wy(v) + 8, pct(v), { 'text-anchor': 'end', 'font-size': 22, 'font-weight': 700, fill: C.mut }); });
+  SC.forEach((w, i) => T(wg, wx(i), Y0 + 44, mon(w.week), { 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 700, fill: C.mut }));
+  T(wg, X0 - 34, Y1 - 40, 'P(Fraud | Data)', { 'font-family': 'Fraunces', 'font-style': 'italic', 'font-size': 26, fill: C.cream });
+  const pts = SC.map((w, i) => [wx(i), wy(w.p || 0)]);
+  e.area = S('path', { d: `M${pts[0][0]} ${Y0} L${pts.map(p => p.join(' ')).join(' L')} L${pts.at(-1)[0]} ${Y0} Z`, fill: C.warm, opacity: 0 }, wg);
+  e.wline = S('path', { d: `M${pts.map(p => p.join(' ')).join(' L')}`, fill: 'none', stroke: C.warm, 'stroke-width': 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, wg); drawPrep(e.wline);
+  e.wdots = pts.slice(0, -1).map(([x, y]) => S('circle', { cx: x, cy: y, r: 7, fill: C.warm, opacity: 0 }, wg));
+  const [lx, ly] = pts.at(-1); e.last = S('g', { transform: `translate(${lx} ${ly})` }, wg);
+  e.lastHalo = S('circle', { r: 70, fill: 'url(#haloR)', opacity: 0 }, e.last); e.lastDot = S('circle', { r: 26, fill: C.red, stroke: '#fff', 'stroke-width': 4 }, e.last);
+  e.lastLab = T(wg, lx - 46, ly - 10, pct(SC.at(-1).p), { 'text-anchor': 'end', 'font-family': 'Fraunces', 'font-weight': 700, 'font-size': 56, fill: C.rose });
+  e.ea = H('div', 'a', r, `<div style="font:700 44px var(--head);text-align:right">Employee A</div><div style="font:700 24px var(--body);color:var(--mut)">discounts on <b style="color:var(--rose)">${pct(SC.at(-1).ds)}</b> of checks · her store ${pct(SC.at(-1).sds)}</div>`); e.ea.style.cssText += 'width:620px;text-align:right';
 }, reset() { const e = this.e; gsap.set(this.el, { autoAlpha: 1 }); gsap.set(world, { autoAlpha: 0 });
-  gsap.set([e.eb, e.h, e.bn, e.mc, e.ea], { autoAlpha: 0 }); gsap.set(e.eb, { x: 110, y: 70 }); gsap.set(e.h, { x: 110, y: 110 }); gsap.set(e.bn, { x: 110, y: 940 }); gsap.set(e.mc, { x: 960, xPercent: -50, y: 900 }); gsap.set(e.ea, { x: 110, y: 230 });
-  gsap.set(e.ng, { autoAlpha: 1, y: 0 }); gsap.set(e.lans, { y: -700 }); gsap.set(e.risk, { scale: 0, transformOrigin: '50% 50%' }); e.wires.forEach(w => gsap.set(w, { strokeDashoffset: 1 })); gsap.set(e.pulses, { opacity: 0 });
-  gsap.set(e.mg, { autoAlpha: 0 }); gsap.set(e.tok, { attr: { cx: 620, cy: 560 } }); gsap.set(e.wg, { autoAlpha: 0 }); e.wl.forEach(o => { gsap.set(o.b, { opacity: .15 }); gsap.set([o.h, o.v], { opacity: 0 }); });
+  gsap.set([e.eb, e.h, e.form, e.ea, ...e.llab], { autoAlpha: 0 }); gsap.set(e.eb, { x: 110, y: 70 }); gsap.set(e.h, { x: 110, y: 110 }); e.h.textContent = 'Bayesian networks';
+  e.llab.forEach((h, k) => gsap.set(h, { x: 110, y: e.LY[k] - 50 })); gsap.set(e.form, { x: e.XR + 90, y: e.LY[2] - 46 }); gsap.set(e.ea, { x: 1100, y: 130 });
+  gsap.set(e.ng, { autoAlpha: 1 }); gsap.set(e.bands, { opacity: 0 }); [...e.l1, ...e.l2].forEach(l => gsap.set(l, { strokeDashoffset: 1 }));
+  gsap.set([...e.dn, e.rn], { scale: 0, transformOrigin: '50% 50%' }); e.en.forEach(c => gsap.set(c, { attr: { r: 0 } }));
+  e.p1.forEach(o => gsap.set(o.c, { opacity: 0, attr: { cy: e.LY[0] } })); gsap.set(e.p2, { opacity: 0 });
+  gsap.set(e.wg, { autoAlpha: 0 }); gsap.set(e.wline, { strokeDashoffset: 1 }); gsap.set(e.area, { opacity: 0 }); gsap.set(e.wdots, { opacity: 0 });
+  gsap.set(e.lastDot, { scale: 0, transformOrigin: '50% 50%' }); gsap.set([e.lastHalo, e.lastLab], { opacity: 0 });
 }, steps: [
-  function bn(tl) { const e = this.e;
+  function network(tl) { const e = this.e, LY = e.LY, XS = e.XS;
+    // the signals light up, every connection carries them up, the evidence grows, and it all meets in one probability
     tl.from(this.el, { autoAlpha: 0, duration: .8 }, 0).to([e.eb, e.h], { autoAlpha: 1, duration: .5, stagger: .1 }, .3)
-      .to(e.lans, { y: 0, duration: 1.2, stagger: .12, ease: 'bounce.out' }, .4).to(e.wires, { strokeDashoffset: 0, duration: .8, stagger: .08 }, 1.4)
-      .to(e.risk, { scale: 1, duration: .8, ease: 'back.out(2)' }, 2.1);
-    e.pulses.forEach((c, i) => { tl.add(() => { c.style.offsetPath = `path('${c.dataset.d}')`; c.setAttribute('cx', 0); c.setAttribute('cy', 0); c.animate([{ offsetDistance: '0%', opacity: 1 }, { offsetDistance: '100%', opacity: 1 }], { duration: 1400, iterations: Infinity, delay: i * 230 }); }, 2.4); });
-    tl.to(e.bn, { autoAlpha: 1, duration: .6 }, 2.6); },
-  function markov(tl) { const e = this.e;
-    tl.to([e.ng, e.bn], { autoAlpha: 0, y: -80, duration: .6 }, 0).to(e.h, { autoAlpha: 0, duration: .3 }, 0).add(() => e.h.textContent = 'Markov chain', .3).to(e.h, { autoAlpha: 1, duration: .4 }, .35)
-      .to(e.mg, { autoAlpha: 1, duration: .6 }, .4).to(e.mc, { autoAlpha: 1, duration: .5 }, 1)
-      .to(e.tok, { attr: { cx: 1300 }, duration: 1.2, ease: 'power2.inOut' }, 1.3).to(e.tok, { attr: { cx: 1380, cy: 420 }, duration: .5 }, 2.6).to(e.tok, { attr: { cx: 1300, cy: 560 }, duration: .5 }, 3.1); },
+      .to(e.bands, { opacity: 1, duration: .5, stagger: .15 }, .5).to(e.llab, { autoAlpha: 1, duration: .5, stagger: .15 }, .6)
+      .to(e.dn, { scale: 1, duration: .45, stagger: .08, ease: 'back.out(2.4)' }, 1)
+      .to(e.l1, { strokeDashoffset: 0, duration: .7, stagger: { each: .012, from: 'random' } }, 1.5);
+    e.p1.forEach((o, k) => tl.fromTo(o.c, { opacity: 1, attr: { cx: XS[Math.floor(k / 2)], cy: LY[0] } }, { attr: { cx: o.x2, cy: LY[1] }, duration: .8, ease: 'power1.inOut' }, 2.1 + (k % 6) * .05).to(o.c, { opacity: 0, duration: .15 }, 2.9 + (k % 6) * .05));
+    e.en.forEach((c, i) => tl.to(c, { attr: { r: e.EV[i] }, duration: .6, ease: 'back.out(2)' }, 2.8 + i * .07));
+    tl.to(e.l2, { strokeDashoffset: 0, duration: .6, stagger: .06 }, 3.4);
+    e.p2.forEach((c, i) => tl.fromTo(c, { opacity: 1, attr: { cx: XS[i], cy: LY[1] } }, { attr: { cx: e.XR, cy: LY[2] }, duration: .8, ease: 'power2.in' }, 3.9 + i * .06).to(c, { opacity: 0, duration: .15 }, 4.7 + i * .06));
+    tl.to(e.rn, { scale: 1, duration: .7, ease: 'back.out(2)' }, 4.6).to(e.form, { autoAlpha: 1, duration: .6 }, 5); },
   function weeks(tl) { const e = this.e;
-    tl.to([e.mg, e.mc], { autoAlpha: 0, duration: .5 }, 0).to(e.h, { autoAlpha: 0, duration: .3 }, 0).add(() => e.h.textContent = 'Week after week', .3).to(e.h, { autoAlpha: 1, duration: .4 }, .35)
-      .to(e.wg, { autoAlpha: 1, duration: .4 }, .4).to(e.ea, { autoAlpha: 1, duration: .5 }, .5);
-    e.wl.forEach((o, i) => { const k = Math.max(o.p, .08); tl.to(o.b, { opacity: .15 + k * .85, duration: .35 }, .8 + i * .16).to(o.h, { opacity: Math.min(1, k * 1.6), duration: .35 }, .8 + i * .16).to(o.v, { opacity: 1, duration: .3 }, .9 + i * .16); });
-    tl.to(e.wl.at(-1).g, { scale: 1.25, transformOrigin: '50% 0%', duration: .5, ease: 'back.out(3)', repeat: 1, yoyo: true }, .8 + e.wl.length * .16); },
+    // the same probability, week after week, for one employee: a line that jumps at the end
+    tl.to([e.ng, e.form, ...e.llab], { autoAlpha: 0, duration: .5 }, 0).to(e.h, { autoAlpha: 0, duration: .3 }, 0).call(() => { e.h.textContent = 'Week after week'; }, null, .3).to(e.h, { autoAlpha: 1, duration: .4 }, .35)
+      .to(e.wg, { autoAlpha: 1, duration: .4 }, .4).to(e.ea, { autoAlpha: 1, duration: .5 }, .5)
+      .to(e.wline, { strokeDashoffset: 0, duration: 2.2, ease: 'power1.inOut' }, .8).to(e.area, { opacity: .1, duration: .8 }, 1.4)
+      .to(e.wdots, { opacity: 1, duration: .2, stagger: 2.2 / e.wdots.length }, .8)
+      .to(e.lastDot, { scale: 1, duration: .5, ease: 'back.out(2.5)' }, 3).to(e.lastHalo, { opacity: 1, duration: .5 }, 3.1)
+      .to(e.lastDot, { scale: 1.7, duration: .6, ease: 'power2.out' }, 3.5).to(e.lastLab, { opacity: 1, duration: .4 }, 3.6)
+      .to(e.lastHalo, { attr: { r: 110 }, duration: .8, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 3.9); },
 ] });
 
 /* ---------- 5 · PROPOSED SOLUTION (matrix of components × stakeholders) ---------- */

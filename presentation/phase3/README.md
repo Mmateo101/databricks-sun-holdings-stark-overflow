@@ -12,11 +12,12 @@ The final Phase 3 deck (Proposed Solution). It is one HTML page with GSAP animat
 | `build.py` | Builds `dist/index.html` from the template, the data, the fonts, GSAP and the logos |
 | `export_data.py` | Read-only queries on `applebees_semantic` that write `data.json`. Employees and restaurants are anonymized (Employee A, Restaurant 1) |
 | `queries.py`, `dbx.py` | SQL used by the export and a small helper that runs it on a SQL warehouse |
-| `assets/` | Fonts (Fraunces, Nunito, Caveat), GSAP and the three logos |
+| `assets/gsap.min.js` | GSAP 3.12.5. The fonts (`assets/fonts/`) and logos (`assets/logos/`) are binary files, which this repo does not allow; copy them from the team's private deck repo |
 
 ## How to build it
 
-1. Get the data. Ask a teammate for `data.json` and `redes.json`, or generate `data.json` yourself:
+1. Copy `assets/fonts/` and `assets/logos/` from the team's private deck repo into this folder.
+2. Get the data. Ask a teammate for `data.json` and `redes.json`, or generate `data.json` yourself:
    ```bash
    pip install databricks-sdk pandas pyarrow scipy numpy
    export DATABRICKS_CONFIG_PROFILE=<your CLI profile>
@@ -26,11 +27,11 @@ The final Phase 3 deck (Proposed Solution). It is one HTML page with GSAP animat
    python export_data.py
    ```
    `redes.json` comes from the Bayesian networks notebook (statistical tests). Put both files in this folder.
-2. Build:
+3. Build:
    ```bash
    python build.py
    ```
-3. Open `dist/index.html` in Chrome. Space or → moves forward, ← goes back, F is full screen.
+4. Open `dist/index.html` in Chrome. Space or → moves forward, ← goes back, F is full screen.
 
 ## How to edit it
 
