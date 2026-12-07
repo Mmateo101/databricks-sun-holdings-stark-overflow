@@ -3,7 +3,11 @@ resources:
     weekly_model:
       name: Stark Overflow weekly policy review model
       max_concurrent_runs: 1
-      description: Isolated Silver/Gold preparation, assumption-based weekly scoring and the employee time series. No schedule or calibrated fraud claim.
+      description: Isolated Silver/Gold preparation, assumption-based weekly scoring and the employee time series. Runs every Wednesday night so the Thursday report has the new week. No calibrated fraud claim.
+      schedule:
+        quartz_cron_expression: "0 0 22 ? * WED"
+        timezone_id: America/Monterrey
+        pause_status: UNPAUSED
       environments:
         - environment_key: numerical
           spec:
