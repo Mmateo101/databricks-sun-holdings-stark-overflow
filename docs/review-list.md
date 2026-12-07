@@ -46,3 +46,32 @@ overlap the newer one wins.
 | `review_list_runs` | one row per Job run: latest week and how many employees per priority |
 
 A priority means **review first**, not proof of fraud. Thresholds are percentiles and alarm rates, not reviewed outcomes.
+
+## Ask Genie
+
+The Genie space **Applebee's Weekly Review List** lets HR ask about the list in Spanish or English without SQL.
+
+| Object | What it holds |
+|---|---|
+| `semantic.review_list` | `review_list_week` of the latest completed run, plus `priority_label` (High, Medium, Watch, Not listed) |
+| `semantic.review_signals` | Time series detail per employee, week and indicator: observed, expected, `times_usual`, `surprise`, `cusum_share_of_threshold`. Multi-week periods are repeated on every week they cover |
+
+Both views pick the newest completed run from `review_list_runs`, so the space follows the Wednesday Job with no changes.
+
+Set up (SQL in `src/transformations/gold/semantic/08_review_list.sql`, space in `genie_review_space.py`):
+
+```bash
+export DATABRICKS_WAREHOUSE_ID=<SQL warehouse id> DATABRICKS_CONFIG_PROFILE=<your CLI profile>
+python src/transformations/run_sql.py src/transformations/gold/semantic/08_review_list.sql \
+  --var catalog=applebees_semantic --var source=applebees_semantic.<model schema>
+python src/transformations/gold/semantic/genie_review_space.py validate
+python src/transformations/gold/semantic/genie_review_space.py create      # or: update <space id>
+```
+
+Example questions:
+- ¿Quiénes están en prioridad alta esta semana y por qué?
+- ¿Por qué este empleado aparece tantas semanas en la lista?
+- Which restaurants have the most employees on the list this week?
+- Why are the high priority employees rising? Show the time series signals.
+
+Genie repeats that a priority means review first, not proof of fraud.

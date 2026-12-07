@@ -124,6 +124,8 @@ The catalog `applebees_semantic` holds the final silver and gold tables, a `refe
 
 On top of it, the Genie space **Applebee's Discount & Fraud Analyst** answers questions about discounts, tips and voids in English or Spanish, for example *"Which managers approve their own discounts?"*. Its instructions, example queries and benchmarks are in `src/transformations/gold/semantic/genie_space.py`.
 
+A second Genie space, **Applebee's Weekly Review List**, answers questions about the weekly review list, for example *"¿Por qué este empleado está en prioridad alta?"* or *"Which restaurants have the most employees on the list this week?"*. It reads two views over the latest completed Job run (`semantic.review_list` and `semantic.review_signals`, built by `08_review_list.sql`); its definition is in `genie_review_space.py`. Details: [review list](docs/review-list.md#ask-genie).
+
 ## 8. Repository structure
 
 The repository follows the Sun Holdings Databricks template: orchestration in `resources/`, table logic in `src/transformations/`. Everything else is grouped in four folders: the model in `src/models/`, plus `demo/`, `docs/` and `tests/`.
@@ -195,6 +197,7 @@ These scripts run on a SQL warehouse through `run_sql.py`. Set `DATABRICKS_WAREH
 2. `gold/semantic/04_dimensions.sql`, `05_kpis.sql`, `06_metric_views.sql`
 3. `gold/fraud_employee_day.sql` and `gold/fraud_manager_day.sql`, then their `_week` scripts (each takes `--var target=...`, and the week scripts also `--var source=...`)
 4. `gold/fraud_comments.sql`, then `gold/semantic/07_fraud.sql`
+5. After a completed weekly Job run: `gold/semantic/08_review_list.sql --var source=CATALOG.MODEL_SCHEMA`, then `python gold/semantic/genie_review_space.py validate` and `create`
 
 ```bash
 python src/transformations/run_sql.py src/transformations/gold/semantic/00_catalog.sql --dry-run \
