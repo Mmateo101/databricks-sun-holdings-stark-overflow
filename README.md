@@ -118,6 +118,8 @@ jumps in discount-and-void checks within 6 weeks, but only 44 % of jumps in full
 The last task of the Job joins both models into one row per employee and week with a priority (1 high, 2 medium,
 3 watch) and the reasons in plain words, ready for HR. Details: [review list](docs/review-list.md).
 
+Every Thursday at 9:00 a formatted email with the week's numbers, the high priority employees and their reasons, the restaurants with most employees on the list and walkout spikes goes out automatically, and it can also be posted to Slack. Details: [weekly report](docs/weekly-report.md).
+
 ## 7. Semantic layer and Genie
 
 The catalog `applebees_semantic` holds the final silver and gold tables, a `reference` schema with the meaning of each discount code, and a `semantic` schema with dimensions, KPIs and six metric views. Every metric is defined once and documented.
