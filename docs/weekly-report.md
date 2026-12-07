@@ -18,12 +18,12 @@ Code in `src/reports/`:
 
 | File | What it is |
 |---|---|
-| `weekly_email.html` | The template: title, links to each dashboard (`__DASHBOARD_LINKS__`), link to Genie, and the reminder that a priority means review first, not proof of fraud |
+| `weekly_email.html` | The template: title, links to each dashboard (`__DASHBOARD_LINKS__`), a link to Genie for questions, and the reminder that a priority means review first, not proof of fraud |
 | `weekly_email.sql` | The query the alert evaluates: high priority employees in the latest week. The condition (>= 0) is always true |
 | `weekly_email_alert.py` | Builds the alert from the two files: `preview`, `create`, `update` |
 
 Subject: *Applebee's weekly review list is ready*. Databricks adds its own header above the template ("… was
-TRIGGERED" and a link to the alert run); that part cannot be changed.
+TRIGGERED", "You're receiving this email…" and "View alert run: <link>"); alerts do not allow removing it. Removing it would need our own mail service (SMTP account and password), which this setup avoids.
 
 Why an alert: Databricks sends the email itself, so no SMTP account or password is stored. `retrigger_seconds` makes
 it send on every weekly evaluation, not only when the state changes. A first version filled the email with tables
