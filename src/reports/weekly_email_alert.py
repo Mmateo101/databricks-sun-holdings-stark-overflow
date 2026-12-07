@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 CATALOG = os.environ.get("DATABRICKS_CATALOG", "applebees_semantic")
 SOURCE = os.environ.get("WEEKLY_EMAIL_SOURCE", f"{CATALOG}.silver")
 NAME = "Stack Overflow · Weekly review email"
-SUBJECT = "Applebee's weekly review list: {{QUERY_RESULT_VALUE}} high priority employees"
+SUBJECT = "Applebee's weekly review list: high priority employees to review this week"
 SCHEDULE = {"quartz_cron_schedule": "0 0 9 ? * THU", "timezone_id": "America/Monterrey"}
 
 
@@ -75,7 +75,7 @@ def alert_body():
             "threshold": {"value": {"double_value": 0}},
             "empty_result_state": "TRIGGERED",
             # Fire on every weekly evaluation, not only when the state changes.
-            "notification": {"notify_on_ok": False, "retrigger_seconds": 3600, "subscriptions": subscriptions},
+            "notification": {"notify_on_ok": False, "retrigger_seconds": 60, "subscriptions": subscriptions},
         },
         "schedule": SCHEDULE,
     }
@@ -103,7 +103,7 @@ def preview(out):
                                                       "statement": query(), "wait_timeout": "50s"})
     cols = [c["name"] for c in result["manifest"]["schema"]["columns"]]
     rows = [dict(zip(cols, r)) for r in result["result"]["data_array"]]
-    subject = SUBJECT.replace("{{QUERY_RESULT_VALUE}}", str(rows[0]["p1_employees"]))
+    subject = SUBJECT
     Path(out).write_text(f"<!-- Subject: {html.escape(subject)} -->\n" + render(template(), rows), encoding="utf-8")
     print(f"wrote {out} ({len(rows)} rows); subject: {subject}")
 

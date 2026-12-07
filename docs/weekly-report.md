@@ -27,7 +27,7 @@ What the email shows:
 5. Walkouts (unpaid checks) per 1,000 checks above the chain's 90th percentile, for restaurants with 200+ checks that week.
 6. Buttons to the dashboard and to the Genie space, and the reminder that a priority means review first, not proof of fraud.
 
-Subject: *Applebee's weekly review list: N high priority employees*.
+Subject: *Applebee's weekly review list: high priority employees to review this week*. Databricks adds its own header above the template ("… was TRIGGERED" and a link to the alert run); that part cannot be changed. Colors use `bgcolor` attributes as well as CSS because Outlook drops some CSS backgrounds.
 
 Why an alert: Databricks sends the email itself, so no SMTP account or password is stored. The alert evaluates
 `p1_employees >= 0`, which is always true, and `retrigger_seconds` makes it send on every weekly evaluation.
