@@ -1,73 +1,20 @@
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f1ec" style="background:#f4f1ec"><tr><td style="padding:24px 0;font-family:Arial,Helvetica,sans-serif;color:#1d1a24">
-<table role="presentation" width="640" cellpadding="0" cellspacing="0" align="center" bgcolor="#ffffff" style="width:640px;max-width:100%;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e6e0d8">
-<tr><td bgcolor="#b5121b" style="background:#b5121b;padding:22px 28px;color:#ffffff">
-<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#ffffff">Sun Holdings · Applebee's</div>
-<div style="font-size:24px;font-weight:bold;margin-top:4px;color:#ffffff">Weekly Review List</div>
-{{#QUERY_RESULT_ROWS}}{{#is_summary}}<div style="font-size:14px;margin-top:6px;color:#ffffff">Week of {{week_label}} to {{week_end_label}}</div>{{/is_summary}}{{/QUERY_RESULT_ROWS}}
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:100%;font-family:Arial,Helvetica,sans-serif;color:#1d1a24">
+<tr><td style="padding:8px 0 4px;font-size:13px;color:#b5121b;font-weight:bold;letter-spacing:1px">SUN HOLDINGS · APPLEBEE'S</td></tr>
+<tr><td style="padding:0 0 12px;font-size:22px;font-weight:bold;border-bottom:3px solid #b5121b">Weekly Review List is ready</td></tr>
+<tr><td style="padding:16px 0 8px;font-size:15px;line-height:1.5">
+Hi team,<br><br>
+The weekly job finished and this week's review list is up to date. Open the dashboards to see who to review first and why:
 </td></tr>
-
-<tr><td style="padding:22px 28px 6px">
-{{#QUERY_RESULT_ROWS}}{{#is_summary}}
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td width="33%" bgcolor="#fdecea" style="background:#fdecea;padding:14px;text-align:center;border:4px solid #ffffff"><div>
-<div style="font-size:12px;color:#7a2d2a;text-transform:uppercase;letter-spacing:1px">High</div>
-<div style="font-size:30px;font-weight:bold;color:#b5121b">{{high}}</div>
-<div style="font-size:11px;color:#7a7086">{{high_change}}</div></div></td>
-<td width="33%" bgcolor="#fff4e0" style="background:#fff4e0;padding:14px;text-align:center;border:4px solid #ffffff"><div>
-<div style="font-size:12px;color:#7a5a12;text-transform:uppercase;letter-spacing:1px">Medium</div>
-<div style="font-size:30px;font-weight:bold;color:#c77700">{{medium}}</div>
-<div style="font-size:11px;color:#7a7086">&nbsp;</div></div></td>
-<td width="33%" bgcolor="#eef2f7" style="background:#eef2f7;padding:14px;text-align:center;border:4px solid #ffffff"><div>
-<div style="font-size:12px;color:#34465e;text-transform:uppercase;letter-spacing:1px">Watch</div>
-<div style="font-size:30px;font-weight:bold;color:#34465e">{{watch}}</div>
-<div style="font-size:11px;color:#7a7086">&nbsp;</div></div></td>
-</tr></table>
-<p style="font-size:14px;line-height:1.5;margin:14px 4px 0">{{listed}} employees to review out of {{evaluated}} evaluated ({{listed_change}}).
-High = very different from the other employees of their store <b>and</b> rising against their own history.</p>
-{{/is_summary}}{{/QUERY_RESULT_ROWS}}
+<tr><td style="padding:4px 0 8px;font-size:15px;line-height:1.9">
+__DASHBOARD_LINKS__
 </td></tr>
-
-<tr><td style="padding:18px 28px 4px">
-<div style="font-size:16px;font-weight:bold;border-bottom:2px solid #b5121b;padding-bottom:6px">Review first: high priority</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;margin-top:8px">
-<tr style="color:#7a7086;font-size:11px;text-transform:uppercase"><td style="padding:6px 4px">#</td><td style="padding:6px 4px">Employee · Restaurant</td><td style="padding:6px 4px;text-align:right">Discounted checks</td><td style="padding:6px 4px">Trend</td></tr>
-{{#QUERY_RESULT_ROWS}}{{#is_p1}}
-<tr><td style="padding:10px 4px 2px;vertical-align:top;color:#7a7086;border-top:1px solid #eee">{{rank}}</td>
-<td style="padding:10px 4px 2px;vertical-align:top;border-top:1px solid #eee"><b>{{employee_name}}</b><br><span style="color:#7a7086">{{location_name}}</span></td>
-<td style="padding:10px 4px 2px;vertical-align:top;text-align:right;white-space:nowrap;border-top:1px solid #eee"><b style="color:#b5121b">{{discounts}}</b><br><span style="color:#7a7086;font-size:12px">store {{store_usual}}</span></td>
-<td style="padding:10px 4px 2px;vertical-align:top;white-space:nowrap;border-top:1px solid #eee">{{trend}}</td></tr>
-<tr><td></td><td colspan="3" style="padding:2px 4px 10px;font-size:12px;color:#4a4458;line-height:1.45">{{reasons}}</td></tr>
-{{/is_p1}}{{/QUERY_RESULT_ROWS}}
-</table>
-{{#QUERY_RESULT_ROWS}}{{#is_more}}<p style="font-size:13px;color:#7a7086;margin:8px 4px">…and {{more_count}} more high priority employees in the dashboard.</p>{{/is_more}}{{/QUERY_RESULT_ROWS}}
+<tr><td style="padding:8px 0 16px;font-size:15px;line-height:1.5">
+Questions about a specific employee or restaurant? Ask Genie in Spanish or English, for example
+<i>"¿Por qué este empleado está en prioridad alta?"</i><br>
+&#8594; <a href="__GENIE_URL__" style="color:#b5121b;font-weight:bold">Ask Genie: Applebee's Weekly Review List</a>
 </td></tr>
-
-<tr><td style="padding:18px 28px 4px">
-<div style="font-size:16px;font-weight:bold;border-bottom:2px solid #b5121b;padding-bottom:6px">Restaurants with the most employees on the list</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;margin-top:8px">
-<tr style="color:#7a7086;font-size:11px;text-transform:uppercase"><td style="padding:6px 4px">Restaurant</td><td style="padding:6px 4px;text-align:right">On the list</td><td style="padding:6px 4px;text-align:right">High</td><td style="padding:6px 4px;text-align:right">Medium</td></tr>
-{{#QUERY_RESULT_ROWS}}{{#is_store}}<tr style="border-top:1px solid #eee"><td style="padding:6px 4px">{{location_name}}</td><td style="padding:6px 4px;text-align:right"><b>{{store_listed}}</b></td><td style="padding:6px 4px;text-align:right">{{store_high}}</td><td style="padding:6px 4px;text-align:right">{{store_medium}}</td></tr>{{/is_store}}{{/QUERY_RESULT_ROWS}}
-</table>
-</td></tr>
-
-<tr><td style="padding:18px 28px 4px">
-<div style="font-size:16px;font-weight:bold;border-bottom:2px solid #b5121b;padding-bottom:6px">Walkouts above the chain's usual level</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;margin-top:8px">
-<tr style="color:#7a7086;font-size:11px;text-transform:uppercase"><td style="padding:6px 4px">Restaurant</td><td style="padding:6px 4px;text-align:right">Walkouts</td><td style="padding:6px 4px;text-align:right">Per 1,000 checks</td><td style="padding:6px 4px;text-align:right">Chain 90th pct.</td></tr>
-{{#QUERY_RESULT_ROWS}}{{#is_walkout}}<tr style="border-top:1px solid #eee"><td style="padding:6px 4px">{{location_name}}</td><td style="padding:6px 4px;text-align:right">{{walkouts}}</td><td style="padding:6px 4px;text-align:right"><b style="color:#b5121b">{{walkouts_per_1000}}</b></td><td style="padding:6px 4px;text-align:right">{{chain_p90}}</td></tr>{{/is_walkout}}{{/QUERY_RESULT_ROWS}}
-</table>
-</td></tr>
-
-<tr><td style="padding:22px 28px">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding-right:10px"><a href="__DASHBOARD_URL__" style="display:inline-block;background:#b5121b;border:1px solid #b5121b;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:10px 18px;border-radius:6px">Open the dashboard</a></td>
-<td><a href="__GENIE_URL__" style="display:inline-block;background:#ffffff;color:#b5121b;text-decoration:none;font-weight:bold;font-size:14px;padding:9px 17px;border-radius:6px;border:1px solid #b5121b">Ask Genie</a></td>
-</tr></table>
-</td></tr>
-
-<tr><td bgcolor="#faf7f2" style="background:#faf7f2;padding:16px 28px;font-size:11px;line-height:1.5;color:#7a7086">
+<tr><td style="padding:12px 0 0;border-top:1px solid #dddddd;font-size:12px;line-height:1.5;color:#666666">
 A priority means <b>review first</b>, not proof of fraud. Check the receipts and talk with the store manager before any action.<br>
-Built every Wednesday night by the Stack Overflow weekly job (Bayesian network vs. store peers + time series vs. own history).
+Sent every Thursday by the Stack Overflow weekly job.
 </td></tr>
 </table>
-</td></tr></table>
